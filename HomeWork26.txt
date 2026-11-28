@@ -1,0 +1,18 @@
+Зробити Seed для коритсувачів в БД.
+Аналогічно як з ролями
+if(roleManager.Roles.Any() == false)
+{
+    string[] roles = { "Admin", "User" };
+    foreach (string name in roles)
+    {
+        RoleEntity role = new RoleEntity
+        {
+            Name = name
+        };
+        var result = await roleManager.CreateAsync(role);
+        if (result.Succeeded)
+            Console.WriteLine($"--Роль {name} успішно створено--");
+        else
+            Console.WriteLine($"!!!Помилка створення ролі {name}!!!");
+    }
+}

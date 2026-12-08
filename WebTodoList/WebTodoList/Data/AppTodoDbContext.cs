@@ -14,6 +14,8 @@ public class AppTodoDbContext : IdentityDbContext<UserEntity, RoleEntity, int>
 
     public DbSet<TaskEntity> Tasks { get; set; }
 
+    public DbSet<AreaEntity> Areas { get; set; }
+
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         base.OnModelCreating(modelBuilder);
